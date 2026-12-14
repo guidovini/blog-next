@@ -6,39 +6,57 @@
 
 @theme {
   --font-inter: Inter, sans-serif;
-  --font-mono: Roboto Mono, monospace;
 
+  /* The old site's Tailwind 3 values, so the pages look as they did. Sizes carry no line height or tracking of their own. */
+  --text-*: initial;
   --text-xs: 0.75rem;
-  --text-xs--line-height: 1.5;
   --text-sm: 0.875rem;
-  --text-sm--line-height: 1.5715;
   --text-base: 1rem;
-  --text-base--line-height: 1.5;
-  --text-base--letter-spacing: -0.017em;
   --text-lg: 1.125rem;
-  --text-lg--line-height: 1.5;
-  --text-lg--letter-spacing: -0.017em;
   --text-xl: 1.25rem;
-  --text-xl--line-height: 1.5;
-  --text-xl--letter-spacing: -0.017em;
   --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.415;
-  --text-2xl--letter-spacing: -0.037em;
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 1.3333;
-  --text-3xl--letter-spacing: -0.037em;
-  --text-4xl: 2.25rem;
-  --text-4xl--line-height: 1.2777;
-  --text-4xl--letter-spacing: -0.037em;
-  --text-5xl: 3rem;
-  --text-5xl--line-height: 1;
-  --text-5xl--letter-spacing: -0.037em;
-  --text-6xl: 4rem;
-  --text-6xl--line-height: 1;
-  --text-6xl--letter-spacing: -0.037em;
-  --text-7xl: 4.5rem;
-  --text-7xl--line-height: 1;
-  --text-7xl--letter-spacing: -0.037em;
+  --text-3xl: 2rem;
+  --text-4xl: 2.625rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 5.5rem;
+
+  --tracking-tighter: -0.02em;
+  --tracking-tight: -0.01em;
+  --leading-tighter: 1.125;
+
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+
+  --color-gray-100: #fbfbfb;
+  --color-gray-200: #eaeaea;
+  --color-gray-300: #dfdfdf;
+  --color-gray-400: #999999;
+  --color-gray-500: #7f7f7f;
+  --color-gray-600: #666666;
+  --color-gray-700: #4c4c4c;
+  --color-gray-800: #333333;
+  --color-gray-900: #191919;
+
+  --color-blue-100: #e6f0fd;
+  --color-blue-200: #cce2fc;
+  --color-blue-300: #99c5fa;
+  --color-blue-400: #66a9f7;
+  --color-blue-500: #338cf5;
+  --color-blue-600: #0070f4;
+  --color-blue-700: #0064da;
+  --color-blue-800: #0059c2;
+  --color-blue-900: #004391;
+
+  --color-teal-100: #e6fffa;
+  --color-teal-200: #b2f5ea;
+  --color-teal-300: #81e6d9;
+  --color-teal-400: #4fd1c5;
+  --color-teal-500: #3abab4;
+  --color-teal-600: #319795;
+  --color-teal-700: #2c7a7b;
+  --color-teal-800: #285e61;
+  --color-teal-900: #234e52;
 
   --animate-code-1: code-1;
   --animate-code-2: code-2;
@@ -199,5 +217,13 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* Tailwind 4 dropped the pointer cursor on buttons; the goal tabs relied on it. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }

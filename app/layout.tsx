@@ -16,7 +16,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-inter bg-gray-50 tracking-tight text-gray-900 antialiased`}>
+      <body className={`${inter.variable} font-inter bg-white tracking-tight text-gray-900 antialiased`}>
         <div className="flex min-h-screen flex-col overflow-hidden supports-[overflow:clip]:overflow-clip">
           {children}
         </div>

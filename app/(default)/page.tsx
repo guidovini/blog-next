@@ -1,7 +1,22 @@
+import Cta from "@/components/cta";
+import FeaturesGoals from "@/components/features-goals";
+import FeaturesHome from "@/components/features-home";
+import FeaturesSkills from "@/components/features-skills";
+import HeroHome from "@/components/hero-home";
+
+export const metadata = {
+  title: "Guido Santillan | Software Engineer living in Berlin | ReactJS, TS, GraphQL",
+  description: "Guido Santillan personal page",
+};
+
 export default function Home() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-32 pb-12 sm:px-6 md:pt-40">
-      <h1 className="text-4xl font-bold">Guido Santillan</h1>
-    </section>
+    <>
+      <HeroHome />
+      <FeaturesHome />
+      <FeaturesSkills />
+      <FeaturesGoals />
+      <Cta />
+    </>
   );
 }
