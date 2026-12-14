@@ -13,7 +13,7 @@ pnpm typecheck
 pnpm format
 ```
 
-`pnpm build` fails if `out/` has pages other than home, contact, `/blog` and 404, or contains template text. Netlify runs it and publishes `out/` (see `netlify.toml`).
+`pnpm build` fails unless `out/` has exactly the home, contact, `/blog` and 404 pages, with their expected text, images and working internal links, plus robots.txt and sitemap.xml, and no template text. Netlify runs it and publishes `out/` (see `netlify.toml`).
 
 The unmodified template lives on the `cruip-simple` branch; new Cruip releases are committed there and merged into `main`. See [ADR 0001](docs/adr/0001-static-export-and-template-branch.md).
 
