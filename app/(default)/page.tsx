@@ -1,28 +1,25 @@
 export const metadata = {
-  title:
-    "Guido Santillan | Software Engineer living in Berlin | ReactJS, TS, GraphQL",
-  description: "Guido Santillan personal page",
+  title: "Simple - Next.js Template by Cruip",
+  description: "Simple is a modern, multipurpose landing page template for SaaS and product teams.",
 };
 
-import Hero from "@/components/hero-home";
-import Features from "@/components/features-home";
-import Skills from "@/components/features-skills";
-import Goals from "@/components/features-goals";
-import FeaturesBlocks from "@/components/features-blocks";
-import FeaturesWorld from "@/components/features-world";
-import News from "@/components/news";
+import BusinessCategories from "@/components/business-categories";
 import Cta from "@/components/cta";
-
-// TODO: add about, blog, skills, resources pages
+import Features from "@/components/features-home";
+import FeaturesPlanet from "@/components/features-planet";
+import Hero from "@/components/hero-home";
+import LargeTestimonial from "@/components/large-testimonial";
+import TestimonialsCarousel from "@/components/testimonials-carousel";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <BusinessCategories />
+      <LargeTestimonial />
+      <FeaturesPlanet />
       <Features />
-      <Skills />
-      <Goals />
-      {/* <News /> */}
+      <TestimonialsCarousel />
       <Cta />
     </>
   );

@@ -1,24 +1,79 @@
-import { useMDXComponent } from 'next-contentlayer/hooks'
-import PostLink from './link'
-import PostImage from './image'
-import PostBanner from './banner'
+import { MDXRemote } from "next-mdx-remote-client/rsc";
+import React from "react";
+import rehypePrettyCode from "rehype-pretty-code";
+
+import PostBanner from "./banner";
+import PostImage from "./image";
+import PostLink from "./link";
+
+const transformToSlug = (input: string) => {
+  return input
+    .toLowerCase()
+    .trim()
+    .split(" ")
+    .join("-")
+    .split("&")
+    .join("-and-")
+    .replace(/[^\w\-]+/g, "")
+    .replace(/\-\-+/g, "-");
+};
+
+const generateHeading = (headingLevel: number) => {
+  const Heading = ({ children }: { children: React.ReactNode }) => {
+    const textContent = React.Children.toArray(children).join("");
+    const slug = transformToSlug(textContent);
+    return React.createElement(`h${headingLevel}`, { id: slug }, [
+      React.createElement("a", {
+        href: `#${slug}`,
+        key: `link-${slug}`,
+        className: "anchor-link",
+      }),
+      textContent,
+    ]);
+  };
+  Heading.displayName = `MDXHeading${headingLevel}`;
+  return Heading;
+};
 
 const mdxComponents = {
+  h1: generateHeading(1),
+  h2: generateHeading(2),
+  h3: generateHeading(3),
+  h4: generateHeading(4),
   Link: PostLink,
   Image: PostImage,
   Banner: PostBanner,
-}
+};
 
-interface MdxProps {
-  code: string
-}
-
-export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code)
+export function CustomMDX(props: any) {
+  const rehypePrettyCodeOptions = {
+    theme: "one-dark-pro",
+    onVisitLine(node: any) {
+      // Prevent lines from collapsing in `display: grid` mode, and
+      // allow empty lines to be copy/pasted
+      if (node.children.length === 0) {
+        node.children = [{ type: "text", value: " " }];
+      }
+    },
+    onVisitHighlightedLine(node: any) {
+      // Each line node by default has `class="line"`.
+      node.properties.className.push("line--highlighted");
+    },
+    onVisitHighlightedWord(node: any) {
+      // Each word node has no className by default.
+      node.properties.className = ["word--highlighted"];
+    },
+  };
 
   return (
-    <article className="prose text-lg text-gray-600 max-w-none prose-lg prose-p:leading-normal prose-headings:text-gray-900 prose-a:text-gray-90 hover:prose-a:underline prose-a:font-normal prose-strong:font-medium prose-strong:text-gray-900 prose-blockquote:italic prose-blockquote:font-medium prose-blockquote:text-gray-900 prose-blockquote:pl-0 prose-blockquote:border-none prose-h2:scroll-mt-28">
-      <Component components={{ ...mdxComponents }} />
-    </article>
-  )
+    <MDXRemote
+      {...props}
+      components={{ ...mdxComponents, ...(props.components || {}) }}
+      options={{
+        mdxOptions: {
+          rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions]],
+        },
+      }}
+    />
+  );
 }
