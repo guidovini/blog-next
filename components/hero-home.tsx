@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HeroHome() {
   return (
     <section className="relative">
@@ -46,12 +48,12 @@ export default function HeroHome() {
                 data-aos-delay="300"
               >
                 <div>
-                  <a
+                  <Link
                     className="btn mb-4 w-full bg-blue-600 text-white hover:bg-blue-700 sm:mb-0 sm:w-auto"
                     href="/contact"
                   >
                     Reach out!
-                  </a>
+                  </Link>
                 </div>
                 <div>
                   <a className="btn w-full bg-gray-900 text-white hover:bg-gray-800 sm:ml-4 sm:w-auto" href="#about-me">

@@ -7,7 +7,7 @@ export default function FeaturesSkills() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="pt-12 md:pt-24">
           <div className="mx-auto max-w-3xl pb-12 text-right md:pb-16">
-            <h1 className="h2 mb-4">My Tech Stack</h1>
+            <h2 className="h2 mb-4">My Tech Stack</h2>
             <p className="mb-8 text-2xl text-gray-600">
               <span className="text-react">React.js</span>, <span className="text-ts">Typescript</span>,{" "}
               <span className="text-gql">GraphQL</span>, <span className="text-next">Next.js</span>

@@ -1,14 +1,14 @@
 "use client";
 
 import { Transition } from "@headlessui/react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import AiImg from "@/public/images/ai.jpg";
 import DevImg from "@/public/images/dev.png";
 import RoboticsImg from "@/public/images/robotics.png";
 
-const goals: { title: string; text: string; icon: React.ReactNode; image: StaticImageData; alt: string }[] = [
+const goals = [
   {
     title: "Coding",
     text: "Powers the digital world, enabling the creation of applications and systems that drive virtually every aspect of modern life.",
@@ -28,7 +28,7 @@ const goals: { title: string; text: string; icon: React.ReactNode; image: Static
       />
     ),
     image: RoboticsImg,
-    alt: "robotics ",
+    alt: "robotics",
   },
   {
     title: "AI",
@@ -41,23 +41,23 @@ const goals: { title: string; text: string; icon: React.ReactNode; image: Static
       />
     ),
     image: AiImg,
-    alt: "artifial intelligence",
+    alt: "artificial intelligence",
   },
 ];
 
 export default function FeaturesGoals() {
   const [tab, setTab] = useState(0);
 
-  const tabs = useRef<HTMLDivElement>(null);
+  const imageStack = useRef<HTMLDivElement>(null);
 
   // A leaving tab turns absolute, so the wrapper keeps the visible image's height to avoid a jump.
-  const heightFix = () => {
-    if (tabs.current && tabs.current.parentElement)
-      tabs.current.parentElement.style.height = `${tabs.current.clientHeight}px`;
+  const pinWrapperHeight = () => {
+    if (imageStack.current && imageStack.current.parentElement)
+      imageStack.current.parentElement.style.height = `${imageStack.current.clientHeight}px`;
   };
 
   useEffect(() => {
-    heightFix();
+    pinWrapperHeight();
   }, []);
 
   return (
@@ -68,7 +68,7 @@ export default function FeaturesGoals() {
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="pt-12 md:pt-20">
           <div className="mx-auto max-w-3xl text-left">
-            <h1 className="h2 mb-4">My Goal</h1>
+            <h2 className="h2 mb-4">My Goal</h2>
 
             <p className="mb-12 text-xl text-gray-600">
               To strategically merge technical knowledge from Software Engineering, Robotics, and AI-Driven platforms,
@@ -90,10 +90,7 @@ export default function FeaturesGoals() {
                         ? "border-gray-200 bg-white shadow-md hover:shadow-lg"
                         : "border-transparent bg-gray-200"
                     }`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setTab(index);
-                    }}
+                    onClick={() => setTab(index)}
                   >
                     <div>
                       <div className="mb-1 leading-snug font-bold tracking-tight">{goal.title}</div>
@@ -111,7 +108,11 @@ export default function FeaturesGoals() {
 
             <div className="mx-auto mb-8 max-w-xl md:order-1 md:col-span-5 md:mb-0 md:w-full md:max-w-none lg:col-span-6">
               <div className="transition-all">
-                <div className="relative flex flex-col text-center lg:text-right" data-aos="zoom-y-out" ref={tabs}>
+                <div
+                  className="relative flex flex-col text-center lg:text-right"
+                  data-aos="zoom-y-out"
+                  ref={imageStack}
+                >
                   {goals.map((goal, index) => (
                     <Transition
                       key={goal.title}
@@ -124,7 +125,7 @@ export default function FeaturesGoals() {
                       leave="transition ease-in-out duration-300 transform absolute"
                       leaveFrom="opacity-100 translate-y-0"
                       leaveTo="opacity-0 -translate-y-16"
-                      beforeEnter={() => heightFix()}
+                      beforeEnter={() => pinWrapperHeight()}
                       unmount={false}
                     >
                       <div className="relative inline-flex flex-col">

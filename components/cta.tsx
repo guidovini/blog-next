@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Cta() {
   return (
     <section>
@@ -14,9 +16,9 @@ export default function Cta() {
               </div>
 
               <div>
-                <a className="btn bg-linear-to-r/srgb from-blue-100 to-white text-blue-600" href="/contact">
+                <Link className="btn bg-linear-to-r/srgb from-blue-100 to-white text-blue-600" href="/contact">
                   Say hi :)
-                </a>
+                </Link>
               </div>
             </div>
           </div>
