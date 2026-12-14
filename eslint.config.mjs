@@ -6,7 +6,7 @@ const eslintConfig = [
   ...next,
   prettier,
   {
-    ignores: [".next/**", "out/**", "build/**", "node_modules/**", "next-env.d.ts"],
+    ignores: [".next/**", "out/**", "build/**", "node_modules/**", "**/next-env.d.ts"],
   },
   {
     plugins: {

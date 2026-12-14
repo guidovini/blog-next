@@ -9,18 +9,8 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Simple - Ship your product faster",
-  description:
-    "Simple is a modern landing page and marketing site template for SaaS and product teams, built with Next.js and Tailwind CSS.",
-  icons: {
-    icon: [
-      { url: "/favicon/favicon-96x96.png", type: "image/png", sizes: "96x96" },
-      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
-    ],
-    shortcut: "/favicon/favicon.ico",
-    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180" }],
-  },
-  manifest: "/favicon/site.webmanifest",
+  title: "Guido Santillan | Software Engineer living in Berlin | ReactJS, TS, GraphQL",
+  description: "Guido Santillan personal page",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
