@@ -1,29 +1,20 @@
-# Simple - Next.js
+[![Netlify Status](https://api.netlify.com/api/v1/badges/34e366d3-e917-44a7-a53b-4dce62ce9fd3/deploy-status)](https://app.netlify.com/sites/guidosantillan/deploys)
 
-A premium template by [Cruip](https://cruip.com)
+# guidosantillan.com
 
-## Getting Started
-
-Install dependencies:
+Source of [www.guidosantillan.com](https://www.guidosantillan.com), built on Cruip's [Simple](https://cruip.com) template for Next.js.
 
 ```bash
 pnpm install
-```
-
-Run the development server:
-
-```bash
 pnpm dev
+pnpm build      # static export to out/, then scripts/check-build.mjs
+pnpm lint
+pnpm typecheck
+pnpm format
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+`pnpm build` fails if `out/` has pages other than home, contact, `/blog` and 404, or contains template text. Netlify runs it and publishes `out/` (see `netlify.toml`).
 
-## Building for Production
+The unmodified template lives on the `cruip-simple` branch; new Cruip releases are committed there and merged into `main`. See [ADR 0001](docs/adr/0001-static-export-and-template-branch.md).
 
-```bash
-pnpm build
-```
-
-## License
-
-This template is governed by the [Cruip premium license](https://cruip.com/terms/)
+The template is governed by the [Cruip premium license](https://cruip.com/terms/).
