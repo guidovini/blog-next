@@ -8,6 +8,23 @@ const expectedPages = ["404.html", "blog.html", "contact.html", "index.html"];
 const expectedSitemapUrls = [`${siteUrl}/`, `${siteUrl}/blog`, `${siteUrl}/contact`];
 // Whole word: Next's own polyfill chunk contains core-js's `useSimple`.
 const bannedText = [/\bSimple\b/, /lorem ipsum/i, /Sign up/, /Sign in/, /Pricing/, /Create Next App/];
+const requiredText = {
+  "index.html": [
+    "<title>Guido Santillan | Software Engineer living in Berlin | ReactJS, TS, GraphQL</title>",
+    "Leveraging Technology to Build a",
+    "My Tech Stack",
+    "My Goal",
+    "Wanna talk?",
+    "data-aos=",
+  ],
+  "contact.html": [
+    'href="https://github.com/guidovini"',
+    'href="https://www.linkedin.com/in/guidovini/"',
+    'href="mailto:info@guidosantillan.com"',
+  ],
+  "blog.html": ["Writing — coming soon"],
+  "404.html": ['href="/"'],
+};
 const binaryFile = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|mp4)$/i;
 
 function listFiles(dir) {
@@ -51,6 +68,21 @@ if (files.length > 0) {
     }
   }
 
+  for (const [file, texts] of Object.entries(requiredText)) {
+    if (!files.includes(file)) continue;
+    const content = readFileSync(join(outDir, file), "utf8");
+    for (const text of texts) {
+      if (!content.includes(text)) errors.push(`${file} is missing "${text}"`);
+    }
+  }
+
+  for (const file of pages) {
+    const content = readFileSync(join(outDir, file), "utf8");
+    for (const [, src] of content.matchAll(/<img[^>]*\ssrc="(\/[^"]+)"/g)) {
+      if (!files.includes(src.slice(1))) errors.push(`${file} shows ${src}, which is not in ${outDir}/`);
+    }
+  }
+
   for (const file of files.filter((file) => !binaryFile.test(file))) {
     const content = readFileSync(join(outDir, file), "utf8");
     for (const pattern of bannedText) {
@@ -64,4 +96,6 @@ if (errors.length > 0) {
   console.error(`Build check failed:\n${errors.map((error) => `  - ${error}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`Build check passed: ${expectedPages.length} pages, robots.txt, sitemap.xml, no template text.`);
+console.log(
+  `Build check passed: ${expectedPages.length} pages with their text and images, robots.txt, sitemap.xml, no template text.`,
+);
