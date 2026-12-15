@@ -85,7 +85,7 @@ export default function FeaturesGoals() {
                 {goals.map((goal, index) => (
                   <button
                     key={goal.title}
-                    className={`mb-3 flex items-center rounded-sm border p-5 text-left text-lg transition duration-300 ease-in-out ${
+                    className={`mb-3 flex items-center rounded-sm border p-5 text-left text-lg tracking-normal transition duration-300 ease-in-out ${
                       tab !== index
                         ? "border-gray-200 bg-white shadow-md hover:shadow-lg"
                         : "border-transparent bg-gray-200"
