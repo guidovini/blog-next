@@ -23,6 +23,7 @@ const requiredText = {
     'href="/privacy"',
     'href="https://github.com/guidovini/blog-next"',
     `content="${siteUrl}/opengraph-image?`,
+    '<link rel="icon" href="/icon.svg?',
   ],
   "contact.html": [
     'href="https://github.com/guidovini"',
@@ -68,7 +69,7 @@ if (files.length > 0) {
     errors.push(`HTML pages are [${pages.join(", ")}], expected [${expectedPages.join(", ")}]`);
   }
 
-  for (const file of ["robots.txt", "sitemap.xml", "opengraph-image"]) {
+  for (const file of ["robots.txt", "sitemap.xml", "opengraph-image", "icon.svg", "apple-icon.png", "favicon.ico"]) {
     if (!files.includes(file)) errors.push(`${file} is missing`);
   }
 
@@ -115,5 +116,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `Build check passed: ${expectedPages.length} pages with their text, images and internal links, robots.txt, sitemap.xml, the social image, no template text.`,
+  `Build check passed: ${expectedPages.length} pages with their text, images and internal links, robots.txt, sitemap.xml, the social image and icons, no template text.`,
 );

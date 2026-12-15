@@ -13,7 +13,6 @@ export default function Cta() {
                   Contact me directly. Send your email to <span className="font-bold">info</span> at{" "}
                   <span className="font-bold">guidosantillan.com</span>
                 </p>
-                <p className="mt-2 text-lg text-white opacity-75">In Berlin? Happy to grab a coffee.</p>
               </div>
 
               <div>
@@ -22,6 +21,9 @@ export default function Cta() {
                 </Link>
               </div>
             </div>
+            <p className="mt-8 text-center text-lg text-white">
+              <span className="opacity-75">In Berlin? Happy to grab a coffee</span> ☕
+            </p>
           </div>
         </div>
       </div>
