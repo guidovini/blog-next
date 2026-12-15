@@ -21,9 +21,6 @@ export default function Cta() {
                 </Link>
               </div>
             </div>
-            <p className="mt-8 text-center text-lg text-white">
-              <span className="opacity-75">In Berlin? Happy to grab a coffee</span> ☕
-            </p>
           </div>
         </div>
       </div>

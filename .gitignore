@@ -38,4 +38,4 @@ yarn-error.log*
 /.worktrees/
 
 # Local planning notes and research; never published.
-/.scratch/
+/.scratch

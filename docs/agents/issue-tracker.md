@@ -1,6 +1,6 @@
 # Issue tracker: Local Markdown
 
-Issues and specs for this repo live as markdown files in `.scratch/`, which is gitignored: they stay on Guido's machine and never reach the public repo.
+Issues and specs for this repo live as markdown files in `.scratch/`, a gitignored link to `~/Documents/dev/brave-new-world/site/` (a private repo, where they are committed). They never reach this public repo.
 
 ## Conventions
 

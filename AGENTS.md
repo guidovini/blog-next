@@ -9,7 +9,7 @@ Source of guidosantillan.com. Deployed by Netlify from `main`.
 
 ### Issue tracker
 
-Local markdown, gitignored and never published: one folder per feature under `.scratch/`. See `docs/agents/issue-tracker.md`.
+Local markdown, never published: one folder per feature under `.scratch/`, a gitignored link to `~/Documents/dev/brave-new-world/site/`, where the specs, tickets, research and decisions are committed (`docs/adr/0002`). If the link is missing: `ln -s ~/Documents/dev/brave-new-world/site .scratch`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

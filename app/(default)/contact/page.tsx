@@ -53,7 +53,7 @@ export default function Contact() {
                 </a>
               </div>
 
-              <p className="mt-4 text-xl text-gray-600">In Berlin? Happy to grab a coffee ☕</p>
+              <p className="mt-4 text-[1.375rem] text-gray-600">In Berlin? Happy to grab a coffee ☕</p>
             </div>
           </div>
         </div>
