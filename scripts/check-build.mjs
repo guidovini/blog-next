@@ -4,30 +4,37 @@ import { join, relative } from "node:path";
 const outDir = "out";
 const siteUrl = "https://www.guidosantillan.com";
 
-const expectedPages = ["404.html", "blog.html", "contact.html", "index.html"];
-const expectedSitemapUrls = [`${siteUrl}/`, `${siteUrl}/blog`, `${siteUrl}/contact`];
+const expectedPages = ["404.html", "blog.html", "contact.html", "index.html", "privacy.html"];
+const expectedSitemapUrls = [`${siteUrl}/`, `${siteUrl}/blog`, `${siteUrl}/contact`, `${siteUrl}/privacy`];
 // Whole word: Next's own polyfill chunk contains core-js's `useSimple`.
 const bannedText = ["\\bSimple\\b", "lorem ipsum", "Sign up", "Sign in", "Pricing", "Create Next App"];
 // Case-insensitive only where the text is ours; framework JS is matched as written so common words in it don't trip.
 const pageContent = /\.(html|txt|xml)$/;
 const requiredText = {
   "index.html": [
-    "<title>Guido Santillan | Software Engineer living in Berlin | ReactJS, TS, GraphQL</title>",
+    "<title>Guido Santillan · Software Engineer in Berlin, building AI products</title>",
     "Leveraging Technology to Build a",
+    "About Me",
     "My Tech Stack",
     "My Goal",
+    "Tools I Built for Myself",
     "Wanna talk?",
     "data-aos=",
+    'href="/privacy"',
+    'href="https://github.com/guidovini/blog-next"',
+    `content="${siteUrl}/opengraph-image?`,
   ],
   "contact.html": [
     'href="https://github.com/guidovini"',
     'href="https://www.linkedin.com/in/guidovini/"',
     'href="mailto:info@guidosantillan.com"',
+    "Say hello",
   ],
+  "privacy.html": ["Netlify", 'href="mailto:info@guidosantillan.com"', "Art. 77 GDPR"],
   "blog.html": ["Writing — coming soon"],
   "404.html": ['href="/"'],
 };
-const binaryFile = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|mp4)$/i;
+const binaryFile = /(\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|mp4)|^opengraph-image)$/i;
 
 function listFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -61,7 +68,7 @@ if (files.length > 0) {
     errors.push(`HTML pages are [${pages.join(", ")}], expected [${expectedPages.join(", ")}]`);
   }
 
-  for (const file of ["robots.txt", "sitemap.xml"]) {
+  for (const file of ["robots.txt", "sitemap.xml", "opengraph-image"]) {
     if (!files.includes(file)) errors.push(`${file} is missing`);
   }
 
@@ -108,5 +115,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `Build check passed: ${expectedPages.length} pages with their text, images and internal links, robots.txt, sitemap.xml, no template text.`,
+  `Build check passed: ${expectedPages.length} pages with their text, images and internal links, robots.txt, sitemap.xml, the social image, no template text.`,
 );

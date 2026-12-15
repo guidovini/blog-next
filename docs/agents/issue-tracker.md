@@ -1,6 +1,6 @@
 # Issue tracker: Local Markdown
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+Issues and specs for this repo live as markdown files in `.scratch/`, which is gitignored: they stay on Guido's machine and never reach the public repo.
 
 ## Conventions
 

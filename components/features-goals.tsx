@@ -1,8 +1,7 @@
 "use client";
 
-import { Transition } from "@headlessui/react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import AiImg from "@/public/images/ai.jpg";
 import DevImg from "@/public/images/dev.png";
@@ -11,7 +10,7 @@ import RoboticsImg from "@/public/images/robotics.png";
 const goals = [
   {
     title: "Coding",
-    text: "Powers the digital world, enabling the creation of applications and systems that drive virtually every aspect of modern life.",
+    text: "What I do every day: six years of production React and TypeScript, from property-management software to AI products for biology.",
     icon: (
       <path d="M11.953 4.29a.5.5 0 00-.454-.292H6.14L6.984.62A.5.5 0 006.12.173l-6 7a.5.5 0 00.379.825h5.359l-.844 3.38a.5.5 0 00.864.445l6-7a.5.5 0 00.075-.534z" />
     ),
@@ -20,7 +19,7 @@ const goals = [
   },
   {
     title: "Robotics",
-    text: "Transforms industries by automating tasks, increasing efficiency, and expanding the possibilities of human-machine collaboration.",
+    text: "Where I started: a mechatronics degree, and a thesis in Germany testing vehicle models in real time on simulated hardware.",
     icon: (
       <path
         d="M11.854.146a.5.5 0 00-.525-.116l-11 4a.5.5 0 00-.015.934l4.8 1.921 1.921 4.8A.5.5 0 007.5 12h.008a.5.5 0 00.462-.329l4-11a.5.5 0 00-.116-.525z"
@@ -32,7 +31,7 @@ const goals = [
   },
   {
     title: "AI",
-    text: "Revolutionize decision-making, unlock insights, and automate complex processes across a wide range of sectors.",
+    text: "Where I'm heading: from the PyTorch Scholarship Challenge in 2018 to the web apps where scientists run AI models today.",
     icon: (
       <path
         d="M11.334 8.06a.5.5 0 00-.421-.237 6.023 6.023 0 01-5.905-6c0-.41.042-.82.125-1.221a.5.5 0 00-.614-.586 6 6 0 106.832 8.529.5.5 0 00-.017-.485z"
@@ -48,31 +47,18 @@ const goals = [
 export default function FeaturesGoals() {
   const [tab, setTab] = useState(0);
 
-  const imageStack = useRef<HTMLDivElement>(null);
-
-  // A leaving tab turns absolute, so the wrapper keeps the visible image's height to avoid a jump.
-  const pinWrapperHeight = () => {
-    if (imageStack.current && imageStack.current.parentElement)
-      imageStack.current.parentElement.style.height = `${imageStack.current.clientHeight}px`;
-  };
-
-  useEffect(() => {
-    pinWrapperHeight();
-  }, []);
-
   return (
-    <section className="relative mb-16">
-      <div className="pointer-events-none absolute inset-0 mb-16 bg-gray-100" aria-hidden="true"></div>
+    <section className="relative">
+      <div className="pointer-events-none absolute inset-0 bg-gray-100" aria-hidden="true"></div>
       <div className="absolute right-0 left-0 m-auto h-20 w-px -translate-y-1/2 bg-gray-200 p-px"></div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="pt-12 md:pt-20">
+        <div className="pt-12 pb-12 md:pt-20 md:pb-20">
           <div className="mx-auto max-w-3xl text-left">
             <h2 className="h2 mb-4">My Goal</h2>
 
             <p className="mb-12 text-xl text-gray-600">
-              To strategically merge technical knowledge from Software Engineering, Robotics, and AI-Driven platforms,
-              enabling the development of cutting-edge products and solutions.
+              To bring together what I know from software, robotics and AI in the products I build.
             </p>
           </div>
 
@@ -90,6 +76,7 @@ export default function FeaturesGoals() {
                         ? "border-gray-200 bg-white shadow-md hover:shadow-lg"
                         : "border-transparent bg-gray-200"
                     }`}
+                    aria-pressed={tab === index}
                     onClick={() => setTab(index)}
                   >
                     <div>
@@ -107,39 +94,21 @@ export default function FeaturesGoals() {
             </div>
 
             <div className="mx-auto mb-8 max-w-xl md:order-1 md:col-span-5 md:mb-0 md:w-full md:max-w-none lg:col-span-6">
-              <div className="transition-all">
-                <div
-                  className="relative flex flex-col text-center lg:text-right"
-                  data-aos="zoom-y-out"
-                  ref={imageStack}
-                >
-                  {goals.map((goal, index) => (
-                    <Transition
-                      key={goal.title}
-                      as="div"
-                      show={tab === index}
-                      className="w-full"
-                      enter="transition ease-in-out duration-700 transform order-first"
-                      enterFrom="opacity-0 translate-y-16"
-                      enterTo="opacity-100 translate-y-0"
-                      leave="transition ease-in-out duration-300 transform absolute"
-                      leaveFrom="opacity-100 translate-y-0"
-                      leaveTo="opacity-0 -translate-y-16"
-                      beforeEnter={() => pinWrapperHeight()}
-                      unmount={false}
-                    >
-                      <div className="relative inline-flex flex-col">
-                        <Image
-                          className="mx-auto rounded-sm md:max-w-none"
-                          src={goal.image}
-                          width={500}
-                          height={375}
-                          alt={goal.alt}
-                        />
-                      </div>
-                    </Transition>
-                  ))}
-                </div>
+              {/* All images share one grid cell, so switching tabs only fades them and never changes the height. */}
+              <div className="grid" data-aos="zoom-y-out">
+                {goals.map((goal, index) => (
+                  <Image
+                    key={goal.title}
+                    className={`col-start-1 row-start-1 mx-auto rounded-sm transition-opacity duration-500 ease-in-out lg:mr-0 ${
+                      tab === index ? "opacity-100" : "opacity-0"
+                    }`}
+                    src={goal.image}
+                    width={500}
+                    height={375}
+                    alt={tab === index ? goal.alt : ""}
+                    aria-hidden={tab !== index}
+                  />
+                ))}
               </div>
             </div>
           </div>

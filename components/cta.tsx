@@ -13,6 +13,7 @@ export default function Cta() {
                   Contact me directly. Send your email to <span className="font-bold">info</span> at{" "}
                   <span className="font-bold">guidosantillan.com</span>
                 </p>
+                <p className="mt-2 text-lg text-white opacity-75">In Berlin? Happy to grab a coffee.</p>
               </div>
 
               <div>

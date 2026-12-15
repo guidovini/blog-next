@@ -36,3 +36,6 @@ yarn-error.log*
 
 # worktrees
 /.worktrees/
+
+# Local planning notes and research; never published.
+/.scratch/

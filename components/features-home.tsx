@@ -9,14 +9,20 @@ export default function FeaturesHome() {
           <div className="mx-auto max-w-3xl pb-12 text-left md:pb-24">
             <h2 className="h2 mb-4">About Me</h2>
             <p className="mb-8 text-xl text-gray-600">
-              I am a skilled and highly adaptable software developer with over <strong>5+ YOE</strong> in Germany's tech
-              scene, specializing in <strong>frontend</strong> development. Proficient in building robust and scalable
-              web applications with modern technologies.
+              I started as a mechatronics engineer. A scholarship brought me to Germany for my thesis, testing vehicle
+              models in real time on simulated hardware. Software won me over, and I've been building production React
+              and TypeScript apps for more than six years since.
             </p>
 
             <p className="mb-8 text-xl text-gray-600">
-              Actively seeking opportunities to expand my expertise in the tech industry in order to help develop
-              world-changing solutions.
+              At <strong>InstaDeep</strong> I build the web apps of its AI products for biology, together with backend
+              and ML engineers. Crop scientists at some of the world's largest agricultural biotech companies use one of
+              them to design DNA before it reaches the lab. Another lets researchers run a protein-identification model
+              without code or GPUs.
+            </p>
+
+            <p className="mb-8 text-xl text-gray-600">
+              I build features end to end with coding agents, along with the tests and checks that let that code ship.
             </p>
 
             <p className="text-center text-2xl text-gray-600">i ❤️ [🏁🏎️][🎮][🍿🎬][🎧][📖]</p>

@@ -1,6 +1,9 @@
 import "./css/style.css";
 
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,9 +11,11 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata = {
-  title: "Guido Santillan | Software Engineer living in Berlin | ReactJS, TS, GraphQL",
-  description: "Guido Santillan personal page",
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: "Guido Santillan · Software Engineer in Berlin, building AI products",
+  description:
+    "Software Engineer in Berlin, building AI products with React, TypeScript and Next.js. Trained as a mechatronics engineer.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

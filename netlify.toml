@@ -6,3 +6,9 @@
   NODE_VERSION = "24"
   # out/ is a plain static export; Netlify's Next.js runtime would otherwise run on top of it.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# Next exports the social image without a file extension, so Netlify can't guess its type.
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Content-Type = "image/png"

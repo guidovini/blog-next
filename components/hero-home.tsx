@@ -39,7 +39,8 @@ export default function HeroHome() {
                 data-aos-delay="150"
               >
                 I'm <span className="font-semibold">Guido Santillan</span>, a <span>software developer</span> and{" "}
-                <span>mechatronics engineer</span> currently living in <span className="font-semibold">Berlin</span>.
+                <span>mechatronics engineer</span> in <span className="font-semibold">Berlin</span>, building AI
+                products.
               </p>
 
               <div

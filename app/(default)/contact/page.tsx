@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import Logo from "@/components/ui/logo";
+import Header from "@/components/ui/header";
 import envelopeLogo from "@/public/images/envelope.png";
 import githubLogo from "@/public/images/github.png";
 import linkedinLogo from "@/public/images/linkedin.png";
@@ -12,21 +12,14 @@ export const metadata = {
 export default function Contact() {
   return (
     <>
-      <header className="fixed z-30 w-full transition duration-300 ease-in-out">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="flex h-16 items-center justify-between md:h-20">
-            <div className="mr-4 shrink-0">
-              <Logo />
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header />
 
       <section>
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="pt-32 pb-10 md:pt-40 md:pb-12">
             <div className="mx-auto max-w-3xl pb-10 text-center md:pb-12">
-              <h1 className="h1 mb-8">Let's Build Something Extraordinary</h1>
+              <h1 className="h1 mb-4">Say hello</h1>
+              <p className="mb-8 text-xl text-gray-600">Email is the fastest way to reach me.</p>
 
               <div className="flex content-center justify-center">
                 <a href="https://github.com/guidovini" target="_blank" rel="noopener noreferrer">
